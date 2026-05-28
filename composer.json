@@ -1,0 +1,15 @@
+{
+  "name": "megumi/freelance-accounting-dashboard",
+  "description": "Freelance accounting preprocessing dashboard MVP",
+  "type": "project",
+  "require": {
+    "dompdf/dompdf": "^3.1"
+  },
+  "autoload": {
+    "files": [
+      "lib/helpers.php",
+      "lib/db.php",
+      "lib/repositories.php"
+    ]
+  }
+}

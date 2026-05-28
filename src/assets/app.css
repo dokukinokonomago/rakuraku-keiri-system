@@ -1,0 +1,99 @@
+body {
+    background:
+        radial-gradient(circle at top right, rgba(223, 196, 163, 0.22), transparent 28%),
+        linear-gradient(180deg, #fffdf9 0%, #fcfaf5 50%, #f8f2e8 100%);
+}
+
+.page-shell {
+    min-height: 100vh;
+}
+
+.card-surface {
+    border: 1px solid rgba(223, 196, 163, 0.35);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 20px 45px rgba(88, 80, 58, 0.10);
+    backdrop-filter: blur(8px);
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::after {
+    content: "";
+    position: absolute;
+    inset: auto -30px -45px auto;
+    width: 110px;
+    height: 110px;
+    border-radius: 9999px;
+    background: rgba(77, 124, 86, 0.09);
+}
+
+.table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrap th,
+.table-wrap td {
+    border-bottom: 1px solid rgba(223, 196, 163, 0.35);
+    padding: 0.9rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.table-wrap th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(47, 58, 51, 0.65);
+    text-transform: uppercase;
+}
+
+.table-wrap tr:last-child td {
+    border-bottom: none;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.status-pill.status-paid {
+    background: rgba(77, 124, 86, 0.12);
+    color: #2f4d35;
+}
+
+.status-pill.status-unpaid,
+.status-pill.status-partial {
+    background: rgba(191, 111, 63, 0.12);
+    color: #8a4e20;
+}
+
+.invoice-sheet {
+    background: white;
+    border: 1px solid rgba(223, 196, 163, 0.5);
+    box-shadow: 0 30px 60px rgba(48, 41, 30, 0.08);
+}
+
+@media print {
+    header,
+    nav,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .invoice-sheet {
+        box-shadow: none;
+        border: none;
+    }
+}

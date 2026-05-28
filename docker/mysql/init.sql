@@ -1,0 +1,82 @@
+CREATE TABLE IF NOT EXISTS clients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sales (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    invoice_id INT NULL,
+    sale_date DATE NOT NULL,
+    customer_name VARCHAR(255) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    received_flag TINYINT(1) NOT NULL DEFAULT 0,
+    notes TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS expenses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    expense_date DATE NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    payment_source VARCHAR(50) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    suggested_account VARCHAR(50) NULL,
+    memo TEXT NULL,
+    owner_borrow_flag TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS transfers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    transfer_date DATE NOT NULL,
+    from_account VARCHAR(100) NOT NULL,
+    to_account VARCHAR(100) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    memo TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS invoices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    invoice_number VARCHAR(50) NOT NULL UNIQUE,
+    customer_name VARCHAR(255) NOT NULL,
+    item_name VARCHAR(255) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    subtotal_amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+    tax_amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+    tax_rate DECIMAL(6,4) NOT NULL DEFAULT 0.1000,
+    issue_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    invoice_type VARCHAR(30) NOT NULL DEFAULT 'standard',
+    target_month CHAR(7) NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'unpaid',
+    paid_amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+    reminder_note TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS work_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    work_date DATE NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    tax_type VARCHAR(30) NOT NULL DEFAULT 'taxable',
+    billing_status VARCHAR(20) NOT NULL DEFAULT 'unbilled',
+    invoice_id INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_work_logs_client_date (client_id, work_date),
+    INDEX idx_work_logs_billing (billing_status, invoice_id)
+);
